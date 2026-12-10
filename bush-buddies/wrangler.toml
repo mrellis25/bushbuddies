@@ -1,0 +1,22 @@
+# Cloudflare Pages + Worker config for Bush Buddies
+# Frontend: Cloudflare Pages (SPA from Vite dist/)
+# API: Worker handles /api/auth/discord (replaces Firebase Cloud Function)
+
+name = "bush-buddies"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "dist"
+
+# Worker for Discord OAuth (bound to the Pages project)
+[[services]]
+binding = "DISCORD_AUTH"
+service = "bush-buddies-discord-auth"
+
+# Or use a Pages Function under functions/ instead of a separate Worker.
+# See functions/_middleware.js / functions/api/auth/discord.js pattern below.
+
+[vars]
+# Public vars only. Secrets go in the Cloudflare dashboard or via `wrangler secret put`
+# VITE_* are baked in at build time for the SPA — set them in Pages → Settings → Environment variables.
+
+# Example (set real values in dashboard, not here):
+# DISCORD_CLIENT_ID = "your_public_client_id"
