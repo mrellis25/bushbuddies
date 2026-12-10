@@ -11,7 +11,12 @@
     "pages:deploy": "npm run build && wrangler pages deploy dist --project-name bush-buddies",
     "deploy": "npm run pages:deploy"
   },
-  "devDependencies_to_add": {
-    "wrangler": "^4.0.0"
+  "dependencies": {
+  ...
+  "vite": "^8.4.2",
+  "@vitejs/plugin-react": "^6.3.1",
+  "@tailwindcss/vite": "^4.3.5",
+  "tailwindcss": "^4.3.5"
+}
   }
 }
