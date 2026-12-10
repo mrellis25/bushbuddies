@@ -1,0 +1,19 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isApproved() {
+      let path = /databases/(default)/documents/users/$(request.auth.uid);
+      return firestore.exists(path)
+        && firestore.get(path).data.role in ['member', 'moderator', 'admin', 'owner'];
+    }
+
+    // One avatar per user; re-uploading overwrites it. No SVG (can carry script).
+    match /avatars/{uid}/avatar {
+      allow read: if request.auth != null && (request.auth.uid == uid || isApproved());
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.size < 3 * 1024 * 1024
+        && request.resource.contentType.matches('image/(png|jpeg|webp|gif)');
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
