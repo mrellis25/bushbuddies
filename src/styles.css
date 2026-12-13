@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@source "./";
+@source "../owner-app/src";
+
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-highlight: var(--highlight);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-bone: var(--bone);
+  --color-amber: var(--amber);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Oswald", sans-serif;
+}
+
+body { @apply bg-bg text-text font-sans antialiased; }
+/* Moonlit jungle behind every page, dimmed so text stays readable. Fixed layer = cheap on phones. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgb(4 6 15 / .82), rgb(4 6 15 / .93)), url(/brand/night.webp) center / cover no-repeat; }
+h1, h2, h3 { @apply font-display uppercase tracking-wide; }
+h1 { color: var(--bone); }
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-panel p-5; }
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:brightness-110 disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-line px-3 py-1.5 text-sm hover:border-accent; }
+  .input { @apply w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm outline-none focus:border-accent; }
+  .badge { @apply inline-block rounded-full border border-line px-2 py-0.5 text-xs capitalize text-muted; }
+}
+.leaflet-container { background: #07101f !important; font-family: inherit; }
+.leaflet-tooltip { background: #0a1024 !important; border-color: #2f5bff !important; color: #eef3ff !important; box-shadow: none !important; }
+.leaflet-tooltip-center:before { display: none; }
+.leaflet-bar a { background: #0a1024 !important; color: #eef3ff !important; border-color: #1a2a63 !important; }
