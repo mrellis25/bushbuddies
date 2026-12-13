@@ -11,8 +11,8 @@
   },
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "bush-buddies-media" }],
   "vars": {
-    "FIREBASE_PROJECT_ID": "YOUR_FIREBASE_PROJECT_ID",
-    "DISCORD_CLIENT_ID": "YOUR_DISCORD_CLIENT_ID"
+    "FIREBASE_PROJECT_ID": "1:127000996884:web:523b7d3b05c4b57bc2cb01",
+    "DISCORD_CLIENT_ID": "1581058240173834302"
   }
   // Secrets (wrangler secret put): DISCORD_CLIENT_SECRET, FIREBASE_SERVICE_ACCOUNT
   // Add your domain under "routes" or attach it in the dashboard: Workers > bush-buddies > Settings > Domains.
